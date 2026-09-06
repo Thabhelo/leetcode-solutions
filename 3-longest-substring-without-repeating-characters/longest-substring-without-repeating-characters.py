@@ -1,20 +1,16 @@
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        # seen stores { character: last_index }
-        seen = {}
-        start = 0
-        max_length = 0
-        
-        for right, char in enumerate(s):
-            # If char was seen and is inside the current window, 
-            # jump the start pointer to one position past the previous occurrence
-            if char in seen and seen[char] >= start:
-                start = seen[char] + 1
+        seen = set()
+        l = 0
+        max_len = 0
+
+        for r in range(len(s)):
+            # if s[r] is already in our window, shrink from the left
+            while s[r] in seen:
+                seen.remove(s[l])
+                l += 1
             
-            # Record/update the character's most recent index
-            seen[char] = right
-            
-            # Calculate current window size and update global max
-            max_length = max(max_length, right - start + 1)
-            
-        return max_length
+            # window [l...r] is guaranteed valid now
+            seen.add(s[r])
+            max_len = max(max_len, r - l + 1)
+        return max_len
